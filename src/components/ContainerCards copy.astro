@@ -1,0 +1,359 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'Primo',
+    repo: 'https://github.com/20essentials/project-000-468',
+    localImage: '/assets/n468.avif',
+    id: '001'
+  },
+  {
+    title: 'Super',
+    repo: 'https://github.com/20essentials/project-000-477',
+    localImage: '/assets/n477.avif',
+    id: '002'
+  },
+  {
+    title: 'Cerrin',
+    repo: 'https://github.com/20essentials/project-000-484',
+    localImage: '/assets/n484.avif',
+    id: '003'
+  },
+  {
+    title: 'Standalone',
+    repo: 'https://github.com/20essentials/project-000-448',
+    localImage: '/assets/n448.avif',
+    id: '004'
+  },
+  {
+    title: 'Cargador',
+    repo: 'https://github.com/20essentials/project-000-492',
+    localImage: '/assets/n492.avif',
+    id: '005'
+  },
+  {
+    title: 'Presentation',
+    repo: 'https://github.com/20essentials/project-000-497',
+    localImage: '/assets/n497.avif',
+    id: '006'
+  },
+  {
+    title: 'Lut',
+    repo: 'https://github.com/20essentials/project-000-463',
+    localImage: '/assets/n463.avif',
+    id: '007'
+  },
+  {
+    title: 'Bads Infinity',
+    repo: 'https://github.com/20essentials/project-000-517',
+    localImage: '/assets/n517.avif',
+    id: '008'
+  },
+  {
+    title: 'Liquid Loder',
+    repo: 'https://github.com/20essentials/project-000-528',
+    localImage: '/assets/n528.avif',
+    id: '009'
+  },
+  {
+    title: 'Zzz',
+    repo: 'https://github.com/20essentials/project-000-400',
+    localImage: '/assets/n400.avif',
+    id: '010'
+  },
+  {
+    title: 'Endless',
+    repo: 'https://github.com/20essentials/project-000-454',
+    localImage: '/assets/n454.avif',
+    id: '011'
+  },
+  {
+    title: 'Splash',
+    repo: 'https://github.com/20essentials/project-000-556',
+    localImage: '/assets/n556.avif',
+    id: '012'
+  },
+  {
+    title: 'Wave Image',
+    repo: 'https://github.com/20essentials/project-000-515',
+    localImage: '/assets/n515.avif',
+    id: '013'
+  },
+  {
+    title: 'SplaTum',
+    repo: 'https://github.com/20essentials/project-000-571',
+    localImage: '/assets/n571.avif',
+    id: '014'
+  },
+  {
+    title: 'Chopper',
+    repo: 'https://github.com/20essentials/project-000-579',
+    localImage: '/assets/n579.avif',
+    id: '015'
+  },
+  {
+    title: 'Ruby',
+    repo: 'https://github.com/20essentials/project-000-586',
+    localImage: '/assets/n586.avif',
+    id: '016'
+  },
+  {
+    title: 'Across',
+    repo: 'https://github.com/20essentials/project-000-592',
+    localImage: '/assets/n592.avif',
+    id: '017'
+  },
+  {
+    title: 'Life Pattern',
+    repo: 'https://github.com/20essentials/project-000-598',
+    localImage: '/assets/n598.avif',
+    id: '018'
+  },
+  {
+    title: 'Endless',
+    repo: 'https://github.com/20essentials/project-000-458',
+    localImage: '/assets/n458.avif',
+    id: '019'
+  },
+  {
+    title: 'Awake',
+    repo: 'https://github.com/20essentials/project-000-601',
+    localImage: '/assets/n601.avif',
+    id: '020'
+  }
+];
+---
+
+<style>
+  .am-section {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+    cursor:
+      url('/assets/cursor-ball.png') 32 32,
+      move;
+  }
+
+  .container {
+    position: relative;
+    width: 80vmax;
+    height: 42vmax;
+    opacity: 0;
+    visibility: hidden;
+    background-color: orange;
+  }
+
+  .list-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 9vmax;
+    width: 15vmax;
+    background-color: blue;
+
+    * {
+      pointer-events: none;
+    }
+  }
+
+  .item-content {
+    border: 0px solid rgba(123, 123, 123, 0.498039);
+    border-radius: 0.3vmax;
+    color: #fff;
+    font-weight: 400;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 0.02vmax 0.02vmax 0px;
+    position: absolute;
+    left: 0.4vmax;
+    bottom: 0.4vmax;
+    font-size: 1.2vmax;
+    height: max-content;
+    z-index: 5;
+    padding: 0.3vmax;
+    mix-blend-mode: difference;
+  }
+
+  .am-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+
+<section class='am-section'>
+  <section class='container'>
+    {
+      arrayCards.map(({ id, localImage, repo, title }, i) => (
+        <div class='list-item' id={`alpha-${id}`} data-anchor={repo}>
+          <div class='item-content'>
+            <span class='order'>{i + 1}</span>
+          </div>
+          <img
+            draggable='false'
+            src={baseUrl(localImage)}
+            alt={title}
+            class='am-img'
+          />
+        </div>
+      ))
+    }
+  </section>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import Draggable from 'gsap/Draggable';
+  gsap.registerPlugin(Draggable);
+
+  let rowSize: number = 150;
+  let colSize: number = 250;
+  let totalRows: number = 4;
+  let totalCols: number = 5;
+
+  let clampCol = gsap.utils.clamp(0, totalCols - 1);
+  let clampRow = gsap.utils.clamp(0, totalRows - 1);
+
+  interface Cell {
+    row: number;
+    col: number;
+    x: number;
+    y: number;
+  }
+
+  interface Sortable {
+    cell: Cell;
+    dragger: Draggable;
+    element: HTMLElement;
+    index: number;
+    setIndex: (index: number) => void;
+  }
+
+  let cells: Cell[] = [];
+
+  // Map cell locations to array
+  for (let row = 0; row < totalRows; row++) {
+    for (let col = 0; col < totalCols; col++) {
+      cells.push({
+        row,
+        col,
+        x: col * colSize,
+        y: row * rowSize
+      });
+    }
+  }
+
+  const container = document.querySelector<HTMLDivElement>('.container')!;
+  const listItems = gsap.utils.toArray<HTMLElement>('.list-item');
+  const sortables: Sortable[] = listItems.map((el, i) => Sortable(el, i));
+
+  gsap.to(container, { autoAlpha: 1, duration: 0.5 });
+
+  function changeIndex(
+    item: Sortable,
+    to: number,
+    sameRow: boolean,
+    sameCol: boolean
+  ) {
+    if ((sameRow && !sameCol) || (!sameRow && sameCol)) {
+      const temp = sortables[to];
+      sortables[to] = item;
+      sortables[item.index] = temp;
+    } else {
+      arrayMove(sortables, item.index, to);
+    }
+
+    sortables.forEach(sortable => container.appendChild(sortable.element));
+    sortables.forEach((sortable, index) => sortable.setIndex(index));
+  }
+
+  function Sortable(element: HTMLElement, index: number): Sortable {
+    const content = element.querySelector<HTMLElement>('.item-content')!;
+    const order = element.querySelector<HTMLElement>('.order')!;
+
+    const animation = gsap.to(content, {
+      duration: 0.3,
+      boxShadow: 'rgba(0,0,0,0.2) 0px 16px 32px 0px',
+      force3D: true,
+      scale: 1.1,
+      paused: true
+    });
+
+    const dragger = new Draggable(element, {
+      onDragStart: downAction,
+      onRelease: upAction,
+      onDrag: dragAction,
+      onClick: e => {
+        const href = e.target.dataset.anchor;
+        window.open(href, '_blank');
+      },
+      cursor: 'inherit'
+    });
+
+    const getProp = gsap.getProperty(element);
+
+    const sortable: Sortable = {
+      cell: cells[index],
+      dragger,
+      element,
+      index,
+      setIndex
+    };
+
+    gsap.set(element, {
+      x: sortable.cell.x,
+      y: sortable.cell.y
+    });
+
+    function setIndex(newIndex: number) {
+      const cell = cells[newIndex];
+      const dirty = getProp('x') !== cell.x || getProp('y') !== cell.y;
+
+      sortable.cell = cell;
+      sortable.index = newIndex;
+      order.textContent = String(newIndex + 1);
+
+      if (!dragger.isDragging && dirty) layout();
+    }
+
+    function downAction(this: Draggable) {
+      animation.play();
+      this.update();
+    }
+
+    function dragAction(this: Draggable) {
+      const col = clampCol(Math.round(this.x / colSize));
+      const row = clampRow(Math.round(this.y / rowSize));
+
+      const cell = sortable.cell;
+      const sameCol = col === cell.col;
+      const sameRow = row === cell.row;
+
+      if (!sameRow || !sameCol) {
+        const newIndex = totalCols * row + col;
+        changeIndex(sortable, newIndex, sameRow, sameCol);
+      }
+    }
+
+    function upAction() {
+      animation.reverse();
+      layout();
+    }
+
+    function layout() {
+      gsap.to(element, {
+        duration: 0.3,
+        x: sortable.cell.x,
+        y: sortable.cell.y
+      });
+    }
+
+    return sortable;
+  }
+
+  function arrayMove<T>(array: T[], from: number, to: number) {
+    array.splice(to, 0, array.splice(from, 1)[0]);
+  }
+</script>
